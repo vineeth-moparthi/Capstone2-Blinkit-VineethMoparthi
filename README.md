@@ -280,3 +280,61 @@ Ice Cream & Frozen vs Grocery (Outside Evening)      6.67       6.78    -0.11 0.
 | 6 | "Compliance fell from 86.5% in week 1 to 81.3% in week 4, a 12-point drop." | Compliance fell from **86.51%** (Week 1) to **81.26%** (Week 4)—a **5.25 percentage-point drop** (`5.2` pp using rounded figures), not 12 points. | `wk = delivered.groupby(pd.to_datetime(delivered["order_ts"]).dt.isocalendar().week - 44)["delivery_minutes"].apply(lambda s: (s <= 10.0).mean()*100); wk.iloc[0] - wk.iloc[-1]` → `5.25` | Arithmetic error |
 | 7 | "Late deliveries are caused by a shortage of riders." | **Cause unknown:** the dataset contains no rider count, staffing, dispatch, or traffic columns, so rider shortages cannot be proved and must be labeled a **Hypothesis**. | `[c for c in raw.columns if "rider" in c.lower() or "staff" in c.lower()]` → `[]` | Unsupported causal claim |
 | 8 | "Delays are skyrocketing everywhere, so the worst cluster should be closed." | Delays are **not** everywhere: all non-evening day-parts exceed **92%** compliance (`92.60%` combined). Misses are concentrated in Evening (`70.26%`), Whitefield (`74.46%`), and Mumbai Fruits & Vegetables (`74.34%`). Closing Whitefield would sacrifice **2,478 delivered orders** (`12.53%` of volume, **INR 976,530** in order value) without fixing the Evening bottleneck. | `delivered[~delivered["hour"].between(19, 21)]["delivery_minutes"].le(10.0).mean()*100` → `92.60%`; `wf = delivered[delivered["cluster"]=="Whitefield"]; len(wf), wf["order_value_inr"].sum()` → `(2478, 976530)` | Overgeneralization & unsupported recommendation |
+
+# D3. Reusable Pipeline (`pipeline.py`)
+
+## Overview
+
+`pipeline.py` packages the end-to-end data cleaning, reconciliation, and baseline SLA reporting workflow into a single reusable script. The input raw file path is configured in one line at the top of the script (`RAW_FILE = "orders_raw.csv"`), allowing the same pipeline to run on any future monthly export without modifying downstream logic.
+
+### Pipeline Functions
+
+* **`clean(raw, stores)`**: Removes exact duplicate rows, filters out synthetic `test_01` test records, replaces the raw `city` column with canonical `city` and `cluster` values via a merge with `dark_stores.csv` on `store_id`, and returns the cleaned DataFrame.
+* **`check(raw, clean)`**: Prints the A1 data cleaning reconciliation table (`Raw rows`, `Duplicates removed`, `Test records removed`, `Clean rows`, `Cancelled`, and `Delivered`).
+* **`summarize(clean)`**: Filters to delivered orders (`status == "delivered"`) and prints the A3 overall 10-minute SLA compliance (`delivery_minutes <= 10.0`), compliance by city, and the worst-performing dark-store cluster.
+
+---
+
+## How to Run
+
+```bash
+python pipeline.py
+```
+
+---
+
+## Colab Output (`python pipeline.py`)
+
+> Paste your Colab output from running `python pipeline.py` below:
+
+```text
+=== Pipeline Check: Reconciliation (A1) ===
+                                      Metric  Count
+                                    Raw rows  20702
+                    Exact duplicates removed    240
+Test records removed (customer_id = test_01)     30
+                                  Clean rows  20432
+                            Cancelled orders    660
+                            Delivered orders  19772
+
+=== Pipeline Summary: Overall Compliance (A3) ===
+ delivered_orders  on_time_orders  compliance_pct
+            19772           16659           84.26
+
+=== Pipeline Summary: Compliance by City (A3) ===
+     city  delivered_orders  on_time_orders  compliance_pct
+   Mumbai              9947            8316           83.60
+Bengaluru              9825            8343           84.92
+
+=== Pipeline Summary: Worst Cluster ===
+     city    cluster  delivered_orders  late_orders  compliance_pct
+Bengaluru Whitefield              2478          633           74.46
+
+```
+
+---
+
+## Checkpoint Verification
+
+* **A1 Reconciliation Match:** Confirms `20,702` raw rows, `240` duplicates removed, `30` test records removed, `20,432` clean rows (`660` cancelled, `19,772` delivered).
+* **A3 Baseline Match:** Reproduces the exact overall compliance (`84.26%`) and by-city compliance (`Mumbai: 83.60%`, `Bengaluru: 84.92%`) from `analysis.py` and SQLite, and identifies **Whitefield** (`74.46%`) as the worst-performing cluster.
