@@ -9,6 +9,7 @@ Diagnostic analysis of 10-minute delivery SLA compliance across **Mumbai** and *
 ```text
 Capstone2-Blinkit-VineethMoparthi/
 ├── README.md
+├── make_data.py
 ├── clean.py                         # Part A1: Data cleaning & reconciliation
 ├── analysis.py                      # Parts A2, A3, B1–B5: SQL + pandas diagnostics
 ├── pipeline.py                      # Part D3: Reusable end-to-end SLA pipeline
