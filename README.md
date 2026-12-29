@@ -4,15 +4,16 @@
 
 ### Reconciliation Output (`clean.py`)
 ```text
-<!-- Paste your clean.py terminal output below -->
 === A1: Data Cleaning Reconciliation ===
-                step  count
-            Raw rows  20702
-  Duplicates removed    240
-Test records removed     30
-          Clean rows  20432
-           Cancelled    660
-           Delivered  19772
+                               Step / Metric  Count
+                                    Raw rows  20702
+                    Exact duplicates removed    240
+Test records removed (customer_id = test_01)     30
+                                  Clean rows  20432
+                            Cancelled orders    660
+                            Delivered orders  19772
+
+Saved orders_clean.csv (20432 rows, 2 cities, 8 clusters)
 ```
 
 ### Checkpoint Summary Table
