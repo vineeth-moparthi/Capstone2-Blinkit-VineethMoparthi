@@ -9,16 +9,30 @@ Diagnostic analysis of 10-minute delivery SLA compliance across **Mumbai** and *
 ```text
 Capstone2-Blinkit-VineethMoparthi/
 ├── README.md
-├── clean.py                    # Part A1: Data cleaning & reconciliation
-├── analysis.py                 # Parts A2, A3, B1–B5: SQL + pandas diagnostics
-├── pipeline.py                 # Part D3: Reusable end-to-end SLA pipeline
-├── run_e3.py                   # Part E3 (X3): Executes sql/e3_x3_trend.sql
-├── dashboard_spec.md           # Part C: Tableau dashboard specification
-├── sql/                        # SQLite queries (A3, B1, B2, E3)
-└── docs/
-    ├── AI_LOG.md               # Part E4: AI-use log & validation note
-    ├── decision_memo.md        # Executive decision memo & action plan
-    └── explainer.md            # Methodology & technical walkthrough
+├── clean.py                         # Part A1: Data cleaning & reconciliation
+├── analysis.py                      # Parts A2, A3, B1–B5: SQL + pandas diagnostics
+├── pipeline.py                      # Part D3: Reusable end-to-end SLA pipeline
+├── run_e3.py                        # Part E3 (X3): Executes sql/e3_x3_trend.sql
+├── dashboard_spec.md                # Part C: Tableau dashboard specification
+├── data/
+│   ├── orders_raw.csv               # Raw order log (20,702 rows)
+│   ├── dark_stores.csv              # Store-to-city & cluster mapping (16 stores, 8 clusters)
+│   └── orders_clean.csv             # Cleaned dataset (20,432 rows; 19,772 delivered)
+├── sql/
+│   ├── a3_overall_compliance.sql    # Part A3: Overall SLA compliance
+│   ├── a3_compliance_by_city.sql    # Part A3: SLA compliance by city
+│   ├── a3_compliance_by_week.sql    # Part A3: SLA compliance by week (Weeks 1–4)
+│   ├── b1_dayparts.sql              # Part B1: SLA compliance across 5 day-parts
+│   ├── b2_clusters.sql              # Part B2: Intra-city cluster ranking (DENSE_RANK)
+│   └── e3_x3_trend.sql              # Part E3: Weekly Evening share & compliance trend
+├── docs/
+│   ├── AI_LOG.md                    # Part E4: AI-use log & validation note
+│   ├── decision_memo.md             # Executive decision memo & action plan
+│   └── explainer.md                 # Methodology & technical walkthrough
+└── ai/
+    ├── draft_audit.md               # AI output audit & verification notes
+    └── prompt_library.md            # Prompts used during analysis
+```
 ```
 
 ## A1. Data Cleaning & Reconciliation
