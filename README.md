@@ -1,5 +1,26 @@
 # Capstone2-Blinkit-VineethMoparthi
 
+# Quick-Commerce 10-Minute SLA Compliance Analysis
+
+Diagnostic analysis of 10-minute delivery SLA compliance across **Mumbai** and **Bengaluru** dark stores (`2–29 Nov 2026`, `20,702` raw orders → `20,432` clean orders → `19,772` delivered orders).
+
+## Repository Structure
+
+```text
+Capstone2-Blinkit-VineethMoparthi/
+├── README.md
+├── clean.py                    # Part A1: Data cleaning & reconciliation
+├── analysis.py                 # Parts A2, A3, B1–B5: SQL + pandas diagnostics
+├── pipeline.py                 # Part D3: Reusable end-to-end SLA pipeline
+├── run_e3.py                   # Part E3 (X3): Executes sql/e3_x3_trend.sql
+├── dashboard_spec.md           # Part C: Tableau dashboard specification
+├── sql/                        # SQLite queries (A3, B1, B2, E3)
+└── docs/
+    ├── AI_LOG.md               # Part E4: AI-use log & validation note
+    ├── decision_memo.md        # Executive decision memo & action plan
+    └── explainer.md            # Methodology & technical walkthrough
+```
+
 ## A1. Data Cleaning & Reconciliation
 
 ### Reconciliation Output (`clean.py`)
