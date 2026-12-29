@@ -338,3 +338,35 @@ Bengaluru Whitefield              2478          633           74.46
 
 * **A1 Reconciliation Match:** Confirms `20,702` raw rows, `240` duplicates removed, `30` test records removed, `20,432` clean rows (`660` cancelled, `19,772` delivered).
 * **A3 Baseline Match:** Reproduces the exact overall compliance (`84.26%`) and by-city compliance (`Mumbai: 83.60%`, `Bengaluru: 84.92%`) from `analysis.py` and SQLite, and identifies **Whitefield** (`74.46%`) as the worst-performing cluster.
+
+## E3 (X3). Weekly Evening Share & SLA Compliance Trend
+
+**Source:** Executed `sql/e3_x3_trend.sql` via `run_e3.py` (reproduced in pandas via `e3_trend.py`) on `orders_clean.csv` (`status = 'delivered'`).
+
+### Colab Output (`run_e3.py` / `sql/e3_x3_trend.sql`)
+```text
+<!-- Paste your Colab output below -->
+=== E3 (X3): Weekly Evening Share & SLA Compliance Trend (SQL) ===
+ week_no  delivered_orders  evening_orders  evening_share_pct  evening_compliance_pct  non_evening_compliance_pct  overall_compliance_pct
+       1              4936            1732              35.09                   75.81                       92.29                   86.51
+       2              4960            1786              36.01                   72.17                       93.04                   85.52
+       3              4935            1863              37.75                   69.03                       92.64                   83.73
+       4              4941            2006              40.60                   64.91                       92.44                   81.26
+```
+
+### Weekly Summary Table
+
+| Week | Delivered Orders | Evening Orders (19–21) | Evening Share (%) | Evening Compliance (%) | Non-Evening Compliance (%) | Overall Compliance (%) |
+| :--- | --: | --: | --: | --: | --: | --: |
+| Week 1 | 4,936 | 1,732 | 35.09% | 75.81% | 92.29% | 86.51% |
+| Week 2 | 4,960 | 1,786 | 36.01% | 72.17% | 93.04% | 85.52% |
+| Week 3 | 4,935 | 1,863 | 37.75% | 69.03% | 92.64% | 83.73% |
+| Week 4 | 4,941 | 2,006 | 40.60% | 64.91% | 92.44% | 81.26% |
+| **W1 → W4 Change** | **+5** | **+274** | **+5.51 pp** | **-10.90 pp** | **+0.15 pp** | **-5.25 pp** |
+
+### Conclusion
+The Week 1 to Week 4 decline in overall 10-minute SLA compliance (**86.51% → 81.26%**, **-5.25 pp**) is driven by **both** a rising Evening order share and falling Evening compliance:
+
+* **Rising Evening Share (+5.51 pp):** Evening (19–21) grew from **35.09%** of delivered orders in Week 1 (`1,732` orders) to **40.60%** in Week 4 (`2,006` orders), concentrating more weekly volume into the only breaching day-part.
+* **Falling Evening Compliance (-10.90 pp):** Inside the Evening window, SLA compliance fell steadily every week from **75.81%** in Week 1 to **64.91%** in Week 4.
+* **Stable Non-Evening Performance (+0.15 pp):** Outside Evening, compliance stayed flat and comfortably above the 90% target (**92.29% → 92.44%**), confirming that the month-long deterioration is isolated to evening peak congestion rather than a network-wide breakdown.
