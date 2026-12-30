@@ -232,12 +232,6 @@ def run_b5(delivered):
     print(pd.DataFrame(rows).to_string(index=False))
 
 
-def run_e3(con):
-    if os.path.exists("sql/e3_x3_trend.sql"):
-          print("\n=== E3 (X3): Weekly Evening Share & Compliance ===")
-          print(run_sql_file(con, "sql/e3_x3_trend.sql").to_string(index=False))
-
-
 def main():
     """Run all Part A (A2, A3) and Part B (B1–B5) diagnostics."""
     _, delivered, con = load_data()
