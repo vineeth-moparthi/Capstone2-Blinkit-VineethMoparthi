@@ -40,13 +40,13 @@ Capstone2-Blinkit-VineethMoparthi/
 
 ## How to Run (Clean Checkout)
 
-Run the scripts in order from the repository root without any edits. `make_data.py` writes `orders_raw.csv` and `dark_stores.csv` in the current working directory (the repository root), and `clean.py`, `pipeline.py`, `analysis.py`, and `e3_x3_trend.py` read from and write to that same root directory:
+Run the scripts in order from the repository root without any edits. `make_data.py` writes `orders_raw.csv` and `dark_stores.csv` in the current working directory (the repository root), and `clean.py`,  `analysis.py`,`pipeline.py` and `e3_x3_trend.py` read from and write to that same root directory:
 
 ```bash
 python make_data.py      # Generates orders_raw.csv (20,702 rows) and dark_stores.csv (16 rows)
 python clean.py          # Cleans raw data, writes orders_clean.csv (20,432 rows), prints A1 reconciliation
-python pipeline.py       # Reproduces A1 reconciliation, A3 overall/by-city compliance, and worst cluster
 python analysis.py       # Runs A2, A3 (SQL + pandas), and B1–B5 diagnostics
+python pipeline.py       # Reproduces A1 reconciliation, A3 overall/by-city compliance, and worst cluster
 python e3_x3_trend.py    # Runs sql/e3_x3_trend.sql for Part E3 (X3)
 ```
 
