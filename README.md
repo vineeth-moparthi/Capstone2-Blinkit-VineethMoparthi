@@ -13,8 +13,11 @@ Capstone2-Blinkit-VineethMoparthi/
 ├── clean.py                         # Part A1: Data cleaning & reconciliation
 ├── analysis.py                      # Parts A2, A3, B1–B5: SQL + pandas diagnostics
 ├── pipeline.py                      # Part D3: Reusable end-to-end SLA pipeline
-├── e3_x3_trend.py                        # Part E3 (X3): Executes sql/e3_x3_trend.sql
+├── e3_x3_trend.py                   # Part E3 (X3): Executes sql/e3_x3_trend.sql
 ├── dashboard_spec.md                # Part C: Tableau dashboard specification
+├── orders_raw.csv                   # Raw order log (20,702 rows)
+├── dark_stores.csv                  # Store-to-city & cluster mapping (16 stores, 8 clusters)
+├── orders_clean.csv                 # Cleaned dataset (20,432 rows; 19,772 delivered)
 ├── data/
 │   ├── orders_raw.csv               # Raw order log (20,702 rows)
 │   ├── dark_stores.csv              # Store-to-city & cluster mapping (16 stores, 8 clusters)
