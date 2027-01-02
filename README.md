@@ -1,4 +1,4 @@
-# Capstone2-Blinkit-VineethMoparthi
+# Blinkit
 
 # Quick-Commerce 10-Minute SLA Compliance Analysis
 
