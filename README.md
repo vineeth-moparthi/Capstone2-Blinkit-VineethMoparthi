@@ -7,7 +7,7 @@ Diagnostic analysis of 10-minute delivery SLA compliance across **Mumbai** and *
 ## Repository Structure
 
 ```text
-Capstone2-Blinkit-VineethMoparthi/
+Capstone1-Blinkit-VineethMoparthi/
 ├── README.md
 ├── make_data.py
 ├── clean.py                         # Part A1: Data cleaning & reconciliation
